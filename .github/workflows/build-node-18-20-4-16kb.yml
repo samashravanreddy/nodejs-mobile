@@ -12,10 +12,15 @@ jobs:
     runs-on: ubuntu-22.04
 
     steps:
-      - name: Checkout Node.js Mobile 18.20.4 source with 16KB fix
+      - name: Checkout Node.js Mobile source
         uses: actions/checkout@v4
         with:
-          ref: d9552e0
+          repository: nodejs-mobile/nodejs-mobile
+          ref: main
+          fetch-depth: 0
+
+      - name: Checkout 16KB alignment commit
+        run: git checkout d9552e0
 
       - name: Install build tools
         run: |
